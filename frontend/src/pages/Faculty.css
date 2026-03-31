@@ -1,0 +1,71 @@
+.faculty-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.faculty-search {
+  flex: 1;
+  max-width: 360px;
+}
+
+/* Form */
+.faculty-form {
+  margin-bottom: 24px;
+}
+
+.faculty-form-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.faculty-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  color: #8899AA;
+  margin-bottom: 4px;
+}
+
+.faculty-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Grid */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.faculty-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faculty-remove-btn {
+  font-size: 12px;
+  padding: 4px 12px;
+  align-self: flex-end;
+}
+
+.faculty-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #556677;
+}

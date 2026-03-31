@@ -1,0 +1,106 @@
+/* ── Global reset & base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary:   #0A1628;
+  --bg-secondary: #0F2040;
+  --bg-card:      #132338;
+  --bg-hover:     #1A2E4A;
+  --accent:       #1D9E75;
+  --accent-light: #24C090;
+  --accent-dim:   rgba(29, 158, 117, 0.15);
+  --text-primary: #FFFFFF;
+  --text-muted:   #8899AA;
+  --text-dim:     #556677;
+  --border:       #1E3050;
+  --danger:       #E05252;
+  --warning:      #E0A030;
+  --info:         #3A82F0;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-light); }
+
+/* ── Layout ───────────────────────────────────────────────────────── */
+.page { padding: 24px 32px; max-width: 1400px; margin: 0 auto; }
+.page-header { margin-bottom: 24px; }
+.page-header h1 { font-size: 22px; font-weight: 600; }
+.page-header p  { color: var(--text-muted); margin-top: 4px; }
+
+/* ── Cards ────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary  { background: var(--accent); color: #fff; }
+.btn-secondary { background: var(--bg-hover); color: var(--text-primary); border: 1px solid var(--border); }
+.btn-danger   { background: var(--danger); color: #fff; }
+
+/* ── Tags / badges ────────────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tag-publication { background: rgba(58,130,240,0.2);  color: #3A82F0; }
+.tag-grant       { background: rgba(29,158,117,0.2);  color: var(--accent-light); }
+.tag-talk        { background: rgba(160,100,240,0.2); color: #A064F0; }
+.tag-award       { background: rgba(224,160,48,0.2);  color: var(--warning); }
+.tag-news        { background: rgba(224,82,82,0.2);   color: var(--danger); }
+.tag-student     { background: rgba(255,180,80,0.2);  color: #FFB450; }
+.tag-other       { background: rgba(136,153,170,0.2); color: var(--text-muted); }
+
+/* ── Status dots ──────────────────────────────────────────────────── */
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-green  { background: var(--accent); }
+.dot-amber  { background: var(--warning); }
+.dot-red    { background: var(--danger); }
+
+/* ── Form elements ────────────────────────────────────────────────── */
+input, select, textarea {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 8px 12px;
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }

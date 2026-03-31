@@ -1,0 +1,120 @@
+.stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.dashboard-body {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .dashboard-body { grid-template-columns: 1fr; }
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #132338;
+  border: 1px solid #1E3050;
+  color: #8899AA;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-btn:hover {
+  color: #fff;
+  border-color: #1D9E75;
+}
+
+.filter-btn.active {
+  background: rgba(29,158,117,0.15);
+  border-color: #1D9E75;
+  color: #1D9E75;
+}
+
+/* Feed */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feed-loading,
+.feed-empty {
+  padding: 40px;
+  text-align: center;
+  color: #556677;
+  font-size: 14px;
+}
+
+/* Sidebar */
+.sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8899AA;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.sidebar-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Secondary filter bar (smaller buttons) */
+.filter-bar-secondary {
+  margin-top: -8px;
+}
+
+.filter-btn-sm {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+/* Year groups (Scholar view) */
+.year-group {
+  margin-bottom: 24px;
+}
+
+.year-group-header {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1D9E75;
+  border-bottom: 1px solid #1E3050;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.year-group-count {
+  font-size: 12px;
+  font-weight: 400;
+  color: #556677;
+}

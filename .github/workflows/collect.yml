@@ -1,0 +1,56 @@
+name: CSE Pulse — Scheduled Collection
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"    # UB Now every 6 hours
+    - cron: "0 2 * * *"      # Google Scholar daily at 2am UTC
+  workflow_dispatch:           # manual trigger from GitHub UI
+
+jobs:
+  collect-ubnow:
+    runs-on: ubuntu-latest
+    if: github.event.schedule == '0 */6 * * *' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run UB Now RSS collector
+        run: python backend/collectors/ubnow_rss.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          AI_BASE_URL:  ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY:   ${{ secrets.AI_API_KEY }}
+          AI_MODEL:     ${{ secrets.AI_MODEL }}
+          EMBED_MODEL:  ${{ secrets.EMBED_MODEL }}
+          MIN_RELEVANCE_TO_STORE: "3"
+
+  collect-scholar:
+    runs-on: ubuntu-latest
+    if: github.event.schedule == '0 2 * * *' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run Google Scholar collector
+        run: python backend/collectors/google_scholar.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          AI_BASE_URL:  ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY:   ${{ secrets.AI_API_KEY }}
+          AI_MODEL:     ${{ secrets.AI_MODEL }}
+          EMBED_MODEL:  ${{ secrets.EMBED_MODEL }}
+          MIN_RELEVANCE_TO_STORE: "3"

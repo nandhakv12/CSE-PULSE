@@ -1,0 +1,65 @@
+.faculty-card {
+  background: #132338;
+  border: 1px solid #1E3050;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.15s;
+}
+
+.faculty-card:hover {
+  border-color: #1D9E75;
+}
+
+.faculty-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1D9E75, #0F6050);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.faculty-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.faculty-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.faculty-area {
+  font-size: 12px;
+  color: #1D9E75;
+  margin-bottom: 4px;
+}
+
+.faculty-email {
+  display: block;
+  font-size: 12px;
+  color: #8899AA;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.faculty-profile-link {
+  font-size: 12px;
+  color: #3A82F0;
+}
+
+.faculty-actions {
+  flex-shrink: 0;
+}

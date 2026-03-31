@@ -1,0 +1,44 @@
+.source-card {
+  background: #132338;
+  border: 1px solid #1E3050;
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.source-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.source-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+}
+
+.source-status {
+  font-size: 11px;
+  color: #8899AA;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.source-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #8899AA;
+}
+
+.source-error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #E05252;
+  background: rgba(224,82,82,0.08);
+  padding: 6px 10px;
+  border-radius: 4px;
+  border-left: 2px solid #E05252;
+}
